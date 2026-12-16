@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Design
+- The site is dark-only: colour and font tokens live in `:root` of src/styles.css; components use those tokens. Why: one source for the look.
+- Portfolio content (projects, services, skills, contact email) is plain arrays/constants at the top of src/routes/index.tsx. Why: easy to swap for real content.
