@@ -30,5 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Design
-- The site is dark-only: colour and font tokens live in `:root` of src/styles.css; components use those tokens. Why: one source for the look.
-- Portfolio content (projects, services, skills, contact email) is plain arrays/constants at the top of src/routes/index.tsx. Why: easy to swap for real content.
+- The site is dark-only: colour, gradient, glow and font tokens live in `:root` of src/styles.css; components use those tokens. Why: one source for the look.
+- Site copy and contact details live in src/lib/site-content.ts; page sections are one component each in src/components/site. Why: easy to swap content, clean structure.
+- The 3D hero (src/components/site/HeroScene.tsx) uses React Three Fiber, is lazy-loaded behind ClientOnly, takes pointer input from window listeners, and stops rendering when off-screen. Why: SSR safety and Android performance. It fires the `nexora:scene-ready` window event that hides the Loader.
+- The contact form goes through `submitContact` (src/lib/contact.functions.ts): store in `contact_submissions`, then `notifyOwner`. Why: every message must reach the owner.
