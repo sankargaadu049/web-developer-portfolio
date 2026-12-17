@@ -16,7 +16,7 @@ export function SectionHeading({
         <span aria-hidden className="h-px w-12 bg-bronze" />
         <span>{label}</span>
       </p>
-      <h2 className="mt-5 max-w-4xl font-display text-[clamp(2rem,6vw,4.5rem)] font-extrabold uppercase leading-[0.95] tracking-tight">
+      <h2 className="mt-5 max-w-4xl font-display text-[clamp(1.25rem,6.5vw,2rem)] sm:text-[clamp(2rem,6vw,4.5rem)] font-extrabold uppercase leading-[0.95] tracking-tight">
         {title}
       </h2>
     </Reveal>

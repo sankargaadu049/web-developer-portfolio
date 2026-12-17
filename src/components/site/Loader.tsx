@@ -33,7 +33,7 @@ export function Loader() {
       aria-hidden={done}
       className="loader fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-background"
     >
-      <p className="loader-mark font-display text-xl font-extrabold tracking-[0.4em] text-bronze sm:text-2xl">
+      <p className="loader-mark font-display whitespace-nowrap text-[clamp(0.75rem,4.2vw,1.25rem)] font-extrabold tracking-[0.4em] text-bronze sm:text-2xl">
         {STUDIO_NAME}
       </p>
       <div className="h-px w-40 overflow-hidden bg-border">

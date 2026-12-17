@@ -24,7 +24,7 @@ export function Header() {
         </nav>
         <a
           href="#contact"
-          className="rounded-full border border-primary/50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-foreground transition-colors hover:bg-primary/10 md:hidden"
+          className="shrink-0 whitespace-nowrap rounded-full border border-primary/50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-foreground transition-colors hover:bg-primary/10 md:hidden"
         >
           Let's Talk
         </a>

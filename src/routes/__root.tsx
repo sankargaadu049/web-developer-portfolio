@@ -81,6 +81,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      // Keeps the page dark while the styles are still loading (no white flash).
+      { name: "color-scheme", content: "dark" },
       { title: "NEXORA STUDIO — Creative Digital Studio" },
       { name: "description", content: "NEXORA STUDIO builds modern websites, 3D experiences and interactive design." },
       { name: "author", content: "Lovable" },

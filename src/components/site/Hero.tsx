@@ -1,9 +1,23 @@
 import { ClientOnly } from "@tanstack/react-router";
-import { lazy, Suspense, type CSSProperties } from "react";
+import { Component, lazy, Suspense, type CSSProperties, type ReactNode } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 // The 3D scene only runs in the browser, so it loads separately from the page.
 const HeroScene = lazy(() => import("./HeroScene"));
+
+// If the device cannot draw 3D, the page still shows; only the sculpture is left out.
+class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  override componentDidCatch(error: unknown) {
+    console.error(error);
+  }
+  override render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 const enter = (ms: number) => ({ "--enter-delay": `${ms}ms` }) as CSSProperties;
 
@@ -16,9 +30,11 @@ export function Hero() {
         className="absolute left-1/2 top-[42%] size-[min(90vw,44rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl"
       />
       <ClientOnly fallback={null}>
-        <Suspense fallback={null}>
-          <HeroScene />
-        </Suspense>
+        <SceneBoundary>
+          <Suspense fallback={null}>
+            <HeroScene />
+          </Suspense>
+        </SceneBoundary>
       </ClientOnly>
       <div
         aria-hidden
@@ -33,7 +49,7 @@ export function Hero() {
           Creative Digital Studio
         </p>
         <h1
-          className="hero-enter mt-4 font-display text-[clamp(2.4rem,9vw,7.5rem)] font-extrabold uppercase leading-[0.92] tracking-tight"
+          className="hero-enter mt-4 font-display text-[clamp(1.25rem,7vw,6rem)] font-extrabold uppercase leading-[0.92] tracking-tight"
           style={enter(1650)}
         >
           We build <span className="text-bronze">digital</span> experiences.

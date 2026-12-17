@@ -69,7 +69,7 @@ export function Projects() {
                   <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary">
                     {project.tagline}
                   </p>
-                  <h3 className="mt-2 font-display text-2xl font-extrabold uppercase leading-tight">
+                  <h3 className="mt-2 font-display text-[clamp(1.25rem,6.2vw,1.5rem)] font-extrabold uppercase leading-tight">
                     {project.title}
                   </h3>
                   <p className="mt-3 text-sm text-muted-foreground">{project.description}</p>
